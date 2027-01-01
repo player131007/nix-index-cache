@@ -41,7 +41,7 @@ jobs:
       - name: Create release name
         id: name
         run: echo "name=$(date +'%Y.%m.%d+%H%M%S')" >> "${GITHUB_OUTPUT}"
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5
         with:
           name: ${{ steps.name.outputs.name }}
           tag_name: ${{ steps.name.outputs.name }}
@@ -106,7 +106,7 @@ jobs:
          tar -I "zstd -T0 -9" -cf "${{ matrix.system }}.tar.zst" paths.cache
          du -h "${{ matrix.system }}.tar.zst"
      - name: Upload index to release
-       uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+       uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5
        with:
          name: ${{ needs.release.outputs.name }}
          tag_name: ${{ needs.release.outputs.name }}
@@ -141,7 +141,7 @@ jobs:
           git commit -m "release ${RELEASE_NAME}"
           git push
       - name: Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5
         with:
           name: ${{ needs.release.outputs.name }}
           tag_name: ${{ needs.release.outputs.name }}
