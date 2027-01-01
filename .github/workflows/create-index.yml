@@ -64,7 +64,7 @@ jobs:
          path: nix-index.closure
          key: nix-index-${{ steps.checkout.outputs.commit }}
 
-     - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+     - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
        if: steps.cache.outputs.cache-hit != 'true'
      - name: Build nix-index
        if: steps.cache.outputs.cache-hit != 'true'
@@ -89,7 +89,7 @@ jobs:
     outputs:
       x86_64-linux: ${{ steps.hash.outputs.x86_64-linux }}
     steps:
-     - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+     - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
        with:
          path: nix-index.closure
